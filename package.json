@@ -1,0 +1,19 @@
+{
+  "name": "websift",
+  "version": "1.0.0",
+  "description": "Extract meaningful webpage content into clean, structured, AI-ready context locally in Chrome.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "package": "npm run build && node scripts/package.mjs",
+    "benchmark": "node scripts/benchmark-screenshots.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "test": "node --test tests/**/*.test.js",
+    "check": "npm run test && npm run build"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^26.1.0"
+  }
+}
