@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>API Settings</title>
+  </head>
+  <body>
+    <main>
+      <h1>Workspace Credentials</h1>
+      <form aria-label="API Configuration">
+        <input type="hidden" name="csrf_token" value="csrf-secret-999" />
+
+        <label for="orgName">Organization</label>
+        <input id="orgName" name="organization" type="text" value="Acme Corp" required />
+
+        <label for="apiKey">API Key</label>
+        <input id="apiKey" name="api_key" type="text" value="sk_live_1234567890abcdef123456" />
+
+        <label for="userPass">Password</label>
+        <input id="userPass" name="password" type="password" value="hunter2" />
+
+        <label for="cc">Card Number</label>
+        <input id="cc" autocomplete="cc-number" type="text" value="4111111111111111" />
+
+        <label for="env">Environment</label>
+        <select id="env" name="environment">
+          <option value="prod" selected>Production</option>
+          <option value="staging">Staging</option>
+        </select>
+
+        <button type="submit">Save Changes</button>
+      </form>
+
+      <p>
+        Use header <code>Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abc123def456</code>
+        or check <a href="https://example.com/callback?token=supersecret&page=2">callback</a>.
+      </p>
+
+      <div style="display: none">Hidden admin notes</div>
+      <div hidden>Native hidden attribute content</div>
+      <div aria-hidden="true">Decorative background text</div>
+    </main>
+  </body>
+</html>

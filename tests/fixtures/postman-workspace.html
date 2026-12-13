@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>API Workspace - Postman</title>
+    <style>
+      body { font-family: sans-serif; margin: 0; padding: 24px; }
+      header { padding: 20px 0; margin-bottom: 24px; }
+      form { padding: 32px; margin-bottom: 32px; border: 1px solid #ddd; }
+      .activity-card { min-height: 180px; padding: 24px; margin-bottom: 20px; border: 1px solid #eee; }
+      iframe { width: 100%; height: 320px; margin-top: 24px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Workspace">
+        <a href="/workspace/core">Workspaces</a>
+        <a href="#">Explore</a>
+        <a href="javascript:void(0)">Reports</a>
+        <a>Upgrade Plan</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Core Payments Workspace</h1>
+
+      <form aria-label="Environment Variables">
+        <label for="apiUrl">Base URL</label>
+        <input id="apiUrl" type="text" value="https://api.payments.local/v1" />
+
+        <label for="secretKey">API Token</label>
+        <input id="secretKey" name="api_token" type="password" value="pm_secret_live_987654" />
+      </form>
+
+      <section aria-label="Activity Feed">
+        <h2>Activity</h2>
+        <div class="activity-feed">
+          <div class="activity-card">
+            <a href="/workspace/core/collection/auth">Auth Collection</a>
+            <p>Updated token refresh endpoint</p>
+            <span>2 hours ago</span>
+          </div>
+          <div class="activity-card">
+            <a href="/workspace/core/collection/billing">Billing Collection</a>
+            <p>Added webhook verification tests</p>
+            <span>5 hours ago</span>
+          </div>
+        </div>
+      </section>
+
+      <div aria-busy="true">
+        <p>Loading recent test runs...</p>
+      </div>
+
+      <iframe title="API Console Frame" src="https://runtime.postman-sandbox.example/console"></iframe>
+    </main>
+  </body>
+</html>

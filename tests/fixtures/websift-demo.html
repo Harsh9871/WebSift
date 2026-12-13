@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>WebSift Demo</title>
+  <style>.hidden { display: none; }</style>
+  <script>console.log("Ignore me");</script>
+</head>
+<body>
+
+  <header id="main-header" class="site-header">
+    <nav>
+      <a href="/">Home</a>
+      <a href="/products">Products</a>
+    </nav>
+  </header>
+
+  <main id="content">
+
+    <section id="1" style="color:red">
+      <h1>Welcome to WebSift</h1>
+
+      <div class="description">
+        Hello <strong>developers</strong>,
+        this is a <em>DOM extraction</em> demo.
+        <br>
+        Price: &#8377;500 &amp; Tax: &#x20;18%
+      </div>
+
+      <div id="1">
+        <p>First paragraph.</p>
+        <p>Second paragraph with
+          <a href="https://example.com">external link</a>.
+        </p>
+      </div>
+
+      <div>
+        <img src="/logo.png" alt="WebSift Logo">
+        <img src="/banner.png" alt="">
+        <img src="/missing.png">
+      </div>
+
+      <div class="hidden">
+        This content is hidden.
+      </div>
+
+      <div aria-hidden="true">
+        Screen reader hidden content.
+      </div>
+
+      <div hidden>
+        Another hidden element.
+      </div>
+
+      <ul>
+        <li>JavaScript</li>
+        <li>Python
+          <ul>
+            <li>Django</li>
+            <li>FastAPI</li>
+          </ul>
+        </li>
+      </ul>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Harsh</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Alex</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <form>
+        <label for="email">Email</label>
+        <input id="email" type="email" value="test@example.com">
+
+        <label>
+          Password
+          <input type="password" value="secret123">
+        </label>
+
+        <button type="submit">Submit</button>
+      </form>
+
+      <button aria-label="Close dialog">
+        <svg viewBox="0 0 24 24">
+          <path d="M2 2 L22 22"/>
+        </svg>
+      </button>
+
+      <pre><code>
+const sum = (a, b) => a + b;
+      </code></pre>
+
+      <blockquote>
+        Good code is readable code.
+      </blockquote>
+
+      <div></div>
+      <span></span>
+
+      <div>
+        Text before
+        <span>middle text</span>
+        text after.
+      </div>
+
+      <div>
+        <div>
+          <div>
+            Deeply nested content.
+          </div>
+        </div>
+      </div>
+
+      <div data-product-id="123" onclick="alert('hello')">
+        Product A
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    Copyright &copy; 2026 WebSift
+  </footer>
+
+</body>
+</html>

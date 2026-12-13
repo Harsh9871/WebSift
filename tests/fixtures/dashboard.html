@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Operations Dashboard</title>
+  </head>
+  <body>
+    <nav>
+      <a href="/overview">Overview</a>
+      <a href="/deployments">Deployments</a>
+    </nav>
+
+    <main id="dashboard-root">
+      <h2>Cluster Metrics</h2>
+
+      <div role="grid" aria-label="Service Health" aria-rowcount="150">
+        <div role="row">
+          <div role="columnheader">Service</div>
+          <div role="columnheader">Status</div>
+          <div role="columnheader">Latency</div>
+        </div>
+        <div role="row">
+          <div role="gridcell">auth-api</div>
+          <div role="gridcell">Healthy</div>
+          <div role="gridcell">18ms</div>
+        </div>
+        <div role="row">
+          <div role="gridcell">billing-worker</div>
+          <div role="gridcell">Degraded</div>
+          <div role="gridcell">240ms</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Region</th><th>Instances | Pool</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>us-east-1</td><td>12</td></tr>
+        </tbody>
+      </table>
+
+      <button type="button"><span aria-hidden="true">↻</span> Refresh</button>
+      <button type="button" disabled>Deploy</button>
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==" alt="Inline logo" />
+      <img loading="lazy" data-src="https://example.com/chart.png" alt="CPU chart" />
+    </main>
+  </body>
+</html>

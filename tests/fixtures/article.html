@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Understanding WebSift Architecture</title>
+    <meta name="description" content="How DOM extraction reduces AI context bloat." />
+    <link rel="canonical" href="https://example.com/blog/websift" />
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Primary">
+        <a href="/docs?utm_source=nav&utm_medium=header">Docs</a>
+        <a href="/pricing">Pricing</a>
+      </nav>
+    </header>
+
+    <div class="cookie-banner" id="onetrust-banner">Accept cookies to continue</div>
+
+    <main>
+      <article>
+        <h1>Understanding WebSift Architecture</h1>
+        <p>
+          Sending raw screenshots wastes tokens. Read the
+          <a href="/guide?fbclid=12345">architecture guide</a> for details.
+        </p>
+
+        <pre class="language-javascript">
+          <span class="hljs-ln-numbers">1 2</span>
+          <button type="button">Copy</button>
+          <code>const result = extract(document);
+console.log(result);</code>
+        </pre>
+
+        <blockquote>Clean context improves model accuracy.</blockquote>
+
+        <figure>
+          <img src="https://example.com/diagram.png" alt="Pipeline diagram" />
+          <figcaption>Extraction pipeline</figcaption>
+        </figure>
+      </article>
+    </main>
+
+    <aside class="ad-slot">Buy Cloud Credits Now!</aside>
+    <script>window.__secret = "ignored";</script>
+  </body>
+</html>

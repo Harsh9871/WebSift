@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>HTML Online Editor</title>
+  </head>
+  <body>
+    <header class="top-bar" role="toolbar">
+      <button type="button">AI</button>
+      <button type="button">HTML</button>
+      <button type="button">Run</button>
+      <button type="button">Save</button>
+      <button type="button">Login</button>
+    </header>
+
+    <main>
+      <div class="editor-workspace">
+        <div role="tablist" class="file-tabs">
+          <button role="tab" aria-selected="true">index.html</button>
+          <button role="tab" aria-selected="false">styles.css</button>
+          <button role="tab" aria-selected="false">script.js</button>
+        </div>
+
+        <form id="runnerForm">
+          <div class="monaco-editor" data-mode-id="html">
+            <div class="margin">1 2 3</div>
+            <div class="view-lines">
+              <div class="view-line">&lt;div class="card"&gt;Hello&lt;/div&gt;</div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="preview-pane">
+        <div class="preview-controls">
+          <button type="button">Preview</button>
+          <button type="button">AI Agent</button>
+          <button type="button" disabled>Back</button>
+          <button type="button" aria-disabled="true">Forward</button>
+          <button type="button">Reload page</button>
+          <input type="text" readonly value="/" aria-label="Preview address" />
+        </div>
+        <iframe title="Live output"></iframe>
+      </div>
+
+      <div class="console-panel" role="status">
+        <span>Ready</span>
+        <button type="button">Console settings</button>
+      </div>
+
+      <div class="theme-switch">
+        <span>Theme</span>
+        <button type="button" aria-pressed="true">Light</button>
+      </div>
+
+      <form id="feedbackForm">
+        <label for="note">Note</label>
+        <input id="note" type="text" required value="Looks good" />
+      </form>
+      <button type="submit" form="feedbackForm">Send Feedback</button>
+    </main>
+
+    <nav>
+      <a href="/wiki">Wiki</a>
+    </nav>
+  </body>
+</html>
