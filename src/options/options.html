@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WebSift Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="page-header">
+        <div class="brand">
+          <img src="../icons/icon48.png" alt="" width="32" height="32" />
+          <div>
+            <h1>WebSift Settings</h1>
+            <p>Configure default extraction behavior, token hygiene, and privacy redaction.</p>
+          </div>
+        </div>
+        <span id="saveStatus" class="save-status" aria-live="polite"></span>
+      </header>
+
+      <form id="settingsForm" class="cards">
+        <section class="card">
+          <h2>Defaults</h2>
+          <div class="field-row">
+            <label for="defaultMode">Default extraction mode</label>
+            <select id="defaultMode">
+              <option value="smart">Smart (semantically grouped &amp; token-optimized)</option>
+              <option value="dom">DOM (preserves HTML hierarchy, tags &amp; attributes)</option>
+              <option value="article">Article (focus on primary readable body)</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="defaultFormat">Default output format</label>
+            <select id="defaultFormat">
+              <option value="markdown">Markdown</option>
+              <option value="json">JSON</option>
+              <option value="plaintext">Plain Text</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Default Content Filters</h2>
+          <label class="toggle"><input type="checkbox" id="includeMetadata" /> Include page title, URL &amp; description</label>
+          <label class="toggle"><input type="checkbox" id="includeNavigation" /> Include navigation landmarks (&lt;nav&gt;)</label>
+          <label class="toggle"><input type="checkbox" id="includeLinks" /> Preserve destination URLs on links</label>
+          <label class="toggle"><input type="checkbox" id="includeImages" /> Include images and alt descriptions</label>
+          <label class="toggle"><input type="checkbox" id="includeForms" /> Include form fields and input labels</label>
+          <label class="toggle"><input type="checkbox" id="includeButtons" /> Include standalone interactive buttons</label>
+          <label class="toggle"><input type="checkbox" id="compactJson" /> Minify JSON output by default (reduces token count)</label>
+        </section>
+
+        <section class="card">
+          <h2>Privacy &amp; Token Hygiene</h2>
+          <label class="toggle"><input type="checkbox" id="redactSecrets" /> Redact API keys, Bearer tokens &amp; JWTs</label>
+          <label class="toggle"><input type="checkbox" id="redactEmails" /> Redact personal email addresses &amp; account identifiers</label>
+          <label class="toggle"><input type="checkbox" id="stripAuthParams" /> Mask sensitive auth query parameters (?token=, ?code=)</label>
+          <label class="toggle"><input type="checkbox" id="stripTrackingParams" /> Strip tracking query parameters (utm_*, fbclid, gclid)</label>
+          <label class="toggle"><input type="checkbox" id="stripDataUris" /> Strip inline base64 data: image URIs</label>
+          <div class="field-row">
+            <label for="maxUrlLength">Maximum URL length (0 = unlimited)</label>
+            <input type="number" id="maxUrlLength" min="0" max="2000" step="10" />
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>DOM Traversal &amp; Limits</h2>
+          <label class="toggle"><input type="checkbox" id="traverseShadowDom" /> Pierce open Shadow DOM trees (Web Components)</label>
+          <label class="toggle"><input type="checkbox" id="traverseSameOriginIframes" /> Traverse same-origin &lt;iframe&gt; documents</label>
+          <label class="toggle"><input type="checkbox" id="warnOnDynamicContent" /> Warn when lazy-loaded or virtualized content is detected</label>
+          <div class="field-row">
+            <label for="maxDepth">Maximum DOM depth</label>
+            <input type="number" id="maxDepth" min="5" max="100" step="1" />
+          </div>
+          <div class="field-row">
+            <label for="maxNodes">Maximum DOM nodes</label>
+            <input type="number" id="maxNodes" min="500" max="100000" step="500" />
+          </div>
+          <div class="field-row">
+            <label for="maxTextLength">Maximum extracted characters</label>
+            <input type="number" id="maxTextLength" min="10000" max="2000000" step="10000" />
+          </div>
+        </section>
+
+        <div class="actions">
+          <button type="button" id="resetBtn" class="btn secondary">Reset to Defaults</button>
+          <button type="submit" class="btn primary">Save Settings</button>
+        </div>
+      </form>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
