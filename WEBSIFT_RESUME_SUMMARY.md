@@ -24,7 +24,7 @@ Instead of dumping flat text, WebSift builds a **Semantic Tree Intermediate Repr
 - **On-Demand Injection** ([src/utils/messaging.js](src/utils/messaging.js), [src/content/content.js](src/content/content.js)): Pings the active tab and injects the IIFE-bundled content script via `chrome.scripting.executeScript` only when invoked by user action (toolbar popup, right-click context menu, or `Alt+Shift+E`/`S`/`X` commands).
 - **Service Worker & Offscreen Clipboard** ([src/background/service-worker.js](src/background/service-worker.js), [src/offscreen/offscreen.js](src/offscreen/offscreen.js)): Coordinates context menus, keyboard shortcuts, transient selection handoff (`chrome.storage.session`), and MV3 offscreen document fallback for headless clipboard writes.
 - **Shadow-DOM Element Picker** ([src/content/picker.js](src/content/picker.js)): Injects a closed Shadow-DOM hover inspector supporting `ArrowUp`/`ArrowDown` parent-child DOM navigation, `Click`/`Enter` extraction, `Esc` cancellation, and an in-page copy toast.
-- **UI & Settings** ([src/popup/popup.js](src/popup/popup.js), [src/options/options.js](src/options/options.js)): Vanilla HTML/CSS/JS popup (540×560 fixed frame with isolated preview scrolling) and options page persisting user configuration in `chrome.storage.local`.
+- **UI & Settings** ([src/popup/popup.js](src/popup/popup.js), [src/options/options.js](src/options/options.js)): Vanilla HTML/CSS/JS popup (520×440 compact frame with dynamic viewport clamping and isolated preview scrolling) and options page persisting user configuration in `chrome.storage.local`.
 - **Build & Packaging** ([scripts/build.mjs](scripts/build.mjs), [scripts/package.mjs](scripts/package.mjs)): Zero runtime dependencies; `esbuild` bundles the content script as an IIFE and extension pages as ESM into `dist/` and packages a Chrome-loadable `.zip`.
 
 ### DOM Extraction & Traversal
@@ -41,7 +41,7 @@ Instead of dumping flat text, WebSift builds a **Semantic Tree Intermediate Repr
 - **Token Estimation** ([src/core/token-estimator.js](src/core/token-estimator.js)): Lightweight BPE-aware heuristic estimating character, word, block, and token counts alongside `%` reduction vs. raw HTML.
 
 ### Error Handling & Extraction Limitations
-- **Budget Guardrails**: Configurable `maxDepth` (default 32), `maxNodes` (25,000), and `maxTextLength` (500,000) with explicit truncation warnings surfaced in metadata and the UI.
+- **Budget Guardrails**: Configurable `maxDepth` (default 64), `maxNodes` (25,000), and `maxTextLength` (500,000) with explicit truncation warnings surfaced in metadata and the UI.
 - **Incomplete-Capture Warnings**: Reports skipped cross-origin `<iframe>`s, virtualized grids (`aria-rowcount` > rendered rows), unloaded lazy images, `aria-busy="true"` loading regions, and collapsed `<details>` bodies.
 - **Known Boundaries**: Cannot read closed Shadow DOM (`mode: 'closed'`), cross-origin `<iframe>` internals, or unmounted virtualized scroll rows; `estimateTokens` is an approximation rather than a model-specific BPE tokenizer.
 
